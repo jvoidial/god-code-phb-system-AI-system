@@ -31,7 +31,7 @@ module.exports = {
       script: PY,
       args: "-m phbnet",
       cwd: path.join(PHB, "vortex"),
-      env: { PHB_HOME: PHB, PHB_MESH_PORT: "7070" },
+      env: { PHB_HOME: PHB, PHB_MESH_PORT: "7070", PHB_MESH_HOST: "127.0.0.1" },
       max_memory_restart: "180M",
     },
     {
