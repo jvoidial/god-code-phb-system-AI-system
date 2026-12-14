@@ -1,9 +1,11 @@
 // PM2 ecosystem for the full PHB node. Five services, each auto-restarting.
+const fs = require("fs");
 const path = require("path");
 
 const HOME = process.env.HOME || "/data/data/com.termux/files/home";
 const PHB = process.env.PHB_HOME || path.join(HOME, ".phb");
-const PY = process.env.PHB_PYTHON || "python3";
+const VENV_PY = path.join(PHB, "venv", "bin", "python");
+const PY = process.env.PHB_PYTHON || (fs.existsSync(VENV_PY) ? VENV_PY : "python3");
 
 const common = {
   interpreter: "none",
