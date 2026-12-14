@@ -12,6 +12,20 @@ npm install -g pm2                   # needed for the ecosystem file
 
 ## Mesh additions
 
+### Symbolic protocol (`phb_symbolic`)
+`phb_symbolic` carries the bounded vortex, geometry, boundary, and ritual
+vocabulary shared with the other PHB repos. Ritual names map to deterministic
+software actions. The layer does not claim physical, medical, magical, or
+supernatural effects.
+
+```bash
+python3 -m phb_symbolic describe
+python3 -m phb_symbolic vortex
+python3 -m phb_symbolic classify "quantum healing"
+```
+
+See [docs/SYMBOLIC_PROTOCOL.md](docs/SYMBOLIC_PROTOCOL.md).
+
 ### Vector memory (`phbmem`)
 `MemoryStore` keeps every Codex page in SQLite and recalls it by similarity.
 It uses the `sqlite-vec` KNN extension when it loads and falls back to a pure
