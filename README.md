@@ -36,3 +36,16 @@ pm2 status
 pm2 logs
 ```
 
+## Tests
+
+```bash
+PYTHONPATH=. python3 -m unittest discover -s tests
+```
+
+## Security
+
+- State, memory, and logs live under `~/.phb`; nothing sensitive is committed.
+- Pages arriving from the mesh are signature-checked before storage.
+- `scripts/mem_worker.py` only reads `latest_page.json`; it never executes page
+  content.
+
