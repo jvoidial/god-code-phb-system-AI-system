@@ -11,3 +11,5 @@ __pycache__/
 *.token
 gh_push_token
 *.pem
+config/*.env
+!config/*.env.example

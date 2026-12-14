@@ -24,7 +24,17 @@ module.exports = {
       script: PY,
       args: "-m engine.loop",
       cwd: path.join(PHB, "vortex"),
-      env: { PHB_HOME: PHB, PHB_ENGINE_INTERVAL: "15" },
+      env: {
+        PHB_HOME: PHB,
+        PHB_ENGINE_INTERVAL: "15",
+        PHB_LLM_BASE_URL: process.env.PHB_LLM_BASE_URL || "",
+        PHB_LLM_API_KEY: process.env.PHB_LLM_API_KEY || "",
+        PHB_REMOTE_MODEL: process.env.PHB_REMOTE_MODEL || "openai/gpt-oss-20b",
+        PHB_REMOTE_MAX_TOKENS: process.env.PHB_REMOTE_MAX_TOKENS || "512",
+        GROQ_API_KEY: process.env.GROQ_API_KEY || "",
+        VOIDAI_WORKER_URL: process.env.VOIDAI_WORKER_URL || "",
+        VOIDAI_WORKER_KEY: process.env.VOIDAI_WORKER_KEY || "",
+      },
       max_memory_restart: "220M",
     },
     {
@@ -42,7 +52,13 @@ module.exports = {
       script: PY,
       args: "scripts/mem_worker.py",
       cwd: path.join(PHB, "ai"),
-      env: { PHB_HOME: PHB },
+      env: {
+        PHB_HOME: PHB,
+        SUPABASE_URL: process.env.SUPABASE_URL || "",
+        SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY || "",
+        SUPABASE_SECRET_KEY: process.env.SUPABASE_SECRET_KEY || "",
+        PHB_SUPABASE_TABLE: process.env.PHB_SUPABASE_TABLE || "phb_pages",
+      },
       max_memory_restart: "160M",
     },
     {
@@ -67,7 +83,11 @@ module.exports = {
       script: "bash",
       args: "start_tunnel.sh",
       cwd: path.join(PHB, "api"),
-      env: { PHB_HOME: PHB, PHB_API_PORT: "8000" },
+      env: {
+        PHB_HOME: PHB,
+        PHB_API_PORT: "8000",
+        PHB_TUNNEL_PROVIDER: process.env.PHB_TUNNEL_PROVIDER || "cloudflare",
+      },
     },
   ],
 };

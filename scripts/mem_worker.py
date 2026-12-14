@@ -13,7 +13,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from phbmem import MemoryStore
+from phbmem import MemoryStore, SupabaseStore
 
 HOME = os.path.expanduser(os.environ.get("PHB_HOME", "~/.phb"))
 PAGE = os.path.join(HOME, "state", "latest_page.json")
@@ -22,6 +22,7 @@ DB = os.environ.get("PHB_MEMORY", os.path.join(HOME, "state", "memory.db"))
 
 def main():
     store = MemoryStore(DB)
+    remote = SupabaseStore()
     interval = float(os.environ.get("PHB_MEMORY_INTERVAL", "5"))
     stop = {"flag": False}
 
@@ -33,6 +34,8 @@ def main():
 
     last = None
     print(f"[memory] watching {PAGE}", flush=True)
+    if remote.enabled:
+        print(f"[memory] mirroring to Supabase table {remote.table}", flush=True)
     while not stop["flag"]:
         try:
             if os.path.exists(PAGE):
@@ -40,9 +43,12 @@ def main():
                     page = json.load(fh)
                 pid = page.get("page_id")
                 if pid and pid != last:
-                    store.add_page(page, node=os.environ.get("PHB_LABEL"))
+                    node = os.environ.get("PHB_LABEL")
+                    store.add_page(page, node=node)
                     last = pid
                     print(f"[memory] stored {pid}", flush=True)
+                    if remote.enabled and remote.push_page(page, node=node):
+                        print(f"[memory] mirrored {pid}", flush=True)
         except Exception as exc:
             print(f"[memory] error: {exc}", flush=True)
         time.sleep(interval)

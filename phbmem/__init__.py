@@ -2,5 +2,6 @@
 
 from .store import MemoryStore
 from .embed import embed
+from .supabase import SupabaseStore
 
-__all__ = ["MemoryStore", "embed"]
+__all__ = ["MemoryStore", "SupabaseStore", "embed"]
