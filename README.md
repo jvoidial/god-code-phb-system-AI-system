@@ -4,7 +4,7 @@ God Code PHB System: a Termux-based automation framework integrating polyhydroxy
 ## Install
 
 ```bash
-pkg install python nodejs-lts -y     # Termux
+pkg install python nodejs-lts openssh -y     # Termux
 cd god-code-phb-system-AI-system
 pip install -r requirements.txt      # no hard deps; sqlite-vec optional
 npm install -g pm2                   # needed for the ecosystem file
