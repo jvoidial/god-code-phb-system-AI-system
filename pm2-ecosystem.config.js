@@ -74,6 +74,9 @@ module.exports = {
         PHB_GEO_BLOCK_COUNTRIES: "RU,IR",
         PHB_TRUST_PROXY: "1",
         PHB_TRUSTED_PROXIES: "127.0.0.1,::1",
+        PHB_API_TOKEN: process.env.PHB_API_TOKEN || "",
+        PHB_API_USER: process.env.PHB_API_USER || "",
+        PHB_API_PASS: process.env.PHB_API_PASS || "",
       },
       max_memory_restart: "220M",
     },
@@ -88,6 +91,7 @@ module.exports = {
         PHB_API_PORT: "8000",
         PHB_TUNNEL_PROVIDER: process.env.PHB_TUNNEL_PROVIDER || "cloudflare",
       },
+      kill_timeout: 12000,
     },
   ],
 };

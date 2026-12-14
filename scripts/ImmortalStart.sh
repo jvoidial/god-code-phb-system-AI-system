@@ -14,6 +14,11 @@ else
 fi
 
 if ! command -v pm2 >/dev/null 2>&1; then
+  if [ -x "$HOME/.npm-global/bin/pm2" ]; then
+    export PATH="$HOME/.npm-global/bin:$PATH"
+  fi
+fi
+if ! command -v pm2 >/dev/null 2>&1; then
   echo "[immortal] pm2 not found; run scripts/setup_phb.sh first"
   exit 1
 fi
