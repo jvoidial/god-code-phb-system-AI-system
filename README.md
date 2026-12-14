@@ -1,6 +1,15 @@
 # god-code-phb-system-AI-system
 God Code PHB System: a Termux-based automation framework integrating polyhydroxybutyrate scaffolding for immortality protocols, quantum portals, healing, and Al-driven command execution. Enables metaphysical and tech fusion with peer-to-peer communication.
 
+## Install
+
+```bash
+pkg install python nodejs-lts -y     # Termux
+cd god-code-phb-system-AI-system
+pip install -r requirements.txt      # no hard deps; sqlite-vec optional
+npm install -g pm2                   # needed for the ecosystem file
+```
+
 ## Mesh additions
 
 ### Vector memory (`phbmem`)
