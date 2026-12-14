@@ -49,7 +49,14 @@ module.exports = {
       script: PY,
       args: "-m uvicorn main:app --host 0.0.0.0 --port 8000",
       cwd: path.join(PHB, "api", "phb-api"),
-      env: { PHB_HOME: PHB, PYTHONPATH: path.join(PHB, "api", "phb-api") },
+      env: {
+        PHB_HOME: PHB,
+        PYTHONPATH: [path.join(PHB, "api", "phb-api"), path.join(PHB, "sec")].join(":"),
+        PHB_GEO_BLOCK: "1",
+        PHB_GEO_BLOCK_COUNTRIES: "RU,IR",
+        PHB_TRUST_PROXY: "1",
+        PHB_TRUSTED_PROXIES: "127.0.0.1,::1",
+      },
       max_memory_restart: "220M",
     },
     {
