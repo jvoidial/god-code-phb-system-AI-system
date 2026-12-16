@@ -1,0 +1,4 @@
+# Core memory has no third-party dependencies (stdlib sqlite3 + hashing embedder).
+# Optional acceleration: sqlite-vec ships a manylinux aarch64 wheel that loads
+# inside proot Debian (not bare Termux, which is bionic).
+# sqlite-vec>=0.1.9
